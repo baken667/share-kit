@@ -58,7 +58,8 @@ describe("Share functions", () => {
 
     expect(mockWindowOpen).toHaveBeenCalledWith(
       "https://wa.me/?text=Hello%20-%20World%20https%3A%2F%2Fexample.com",
-      "_blank"
+      "_blank",
+      "noopener"
     );
   });
 
@@ -72,7 +73,8 @@ describe("Share functions", () => {
 
     expect(mockWindowOpen).toHaveBeenCalledWith(
       "https://t.me/share/url?url=https%3A%2F%2Fexample.com&text=Hello%20-%20World",
-      "_blank"
+      "_blank",
+      "noopener"
     );
   });
 
@@ -92,7 +94,8 @@ describe("Share functions", () => {
 
     expect(mockWindowOpen).toHaveBeenCalledWith(
       "https://t.me/share/url?url=https%3A%2F%2Fexample.com&text=Hello%20-%20World",
-      "_blank"
+      "_blank",
+      "noopener"
     );
   });
 });
