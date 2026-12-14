@@ -12,9 +12,11 @@ npm install @baken667/share-kit
 
 Or use via CDN:
 
-```bash
+<!-- x-release-please-start-version -->
+```html
 <script src="https://unpkg.com/@baken667/share-kit@1.0.2/dist/index.min.js"></script>
 ```
+<!-- x-release-please-end -->
 
 ## Usage
 

@@ -1,11 +1,11 @@
-import path from "path";
 import { defineConfig } from "vite";
-import dts from "vite-plugin-dts";
 
 export default defineConfig({
   build: {
+    // Keep the browser support of 1.0.x: newer Vite versions raise the default.
+    target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
     lib: {
-      entry: path.resolve(__dirname, "src/index.ts"),
+      entry: "src/index.ts",
       name: "ShareKit",
       formats: ["es", "cjs", "iife"],
       fileName: (format) => {
@@ -16,5 +16,4 @@ export default defineConfig({
     },
     minify: "terser",
   },
-  plugins: [dts()]
 });
