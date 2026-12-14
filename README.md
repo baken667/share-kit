@@ -14,7 +14,7 @@ Or use via CDN:
 
 <!-- x-release-please-start-version -->
 ```html
-<script src="https://unpkg.com/@baken667/share-kit@1.0.2/dist/index.min.js"></script>
+<script src="https://unpkg.com/@baken667/share-kit@1.1.0/dist/index.min.js"></script>
 ```
 <!-- x-release-please-end -->
 
