@@ -78,6 +78,52 @@ describe("Share functions", () => {
     );
   });
 
+  it("should open an email with a readable url", () => {
+    share({
+      platform: "email",
+      title: "Hello",
+      desc: "World",
+      url: "https://example.com/?a=1&b=2",
+    });
+
+    const link = mockWindowOpen.mock.lastCall![0] as string;
+    const params = new URL(link).searchParams;
+    expect(params.get("subject")).toBe("Hello");
+    expect(params.get("body")).toBe(
+      "Hello\n\nWorld\n\nhttps://example.com/?a=1&b=2"
+    );
+  });
+
+  it("should pass the url to native share only once and unencoded", () => {
+    const nativeShare = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { canShare: () => true, share: nativeShare });
+
+    share({
+      platform: "native",
+      title: "Hello",
+      desc: "World",
+      url: "https://example.com",
+    });
+    vi.unstubAllGlobals();
+
+    expect(nativeShare).toHaveBeenCalledWith({
+      title: "Hello",
+      text: "Hello - World",
+      url: "https://example.com",
+    });
+  });
+
+  it("should not open a window without a supported platform", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    mockWindowOpen.mockClear();
+
+    share({ url: "https://example.com" });
+
+    expect(warn).toHaveBeenCalledOnce();
+    expect(mockWindowOpen).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
   it("should use current url if url not provided", () => {
     Object.defineProperty(window, "location", {
       value: {

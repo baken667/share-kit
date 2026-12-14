@@ -1,6 +1,6 @@
 # @baken667/share-kit
 
-`@baken667/share-kit` - is a universal sharing package for various platforms such as WhatsApp, Telegram, and native Web Share API. It supports appending UTM parameters to URLs and link formatting.
+`@baken667/share-kit` - is a universal sharing package for various platforms such as WhatsApp, Telegram, email, and native Web Share API. It supports appending UTM parameters to URLs and link formatting.
 
 ## Installation
 
@@ -29,7 +29,7 @@ share({
   url: 'https://example.com',
   title: 'Check this out!',
   desc: 'Amazing content you will love',
-  platform: 'whatsapp', // 'telegram', 'native'
+  platform: 'whatsapp', // 'telegram', 'email', 'native'
   utmParams: {
     utm_source: 'newsletter',
     utm_medium: 'email',
@@ -46,7 +46,7 @@ ShareKit.share({
   url: 'https://example.com',
   title: 'Check this out!',
   desc: 'Amazing content you will love',
-  platform: 'telegram', // 'whatsapp', 'native'
+  platform: 'telegram', // 'whatsapp', 'email', 'native'
 })
 </script>
 ```
@@ -56,13 +56,14 @@ ShareKit.share({
 - `url` (optional): The URL to share. Defaults to the current page URL.
 - `title` (optional): The title of the message.
 - `desc` (optional): The description of the message.
-- `platform`: The platform for sharing (`whatsapp`, `telegram`, `native`).
+- `platform`: The platform for sharing (`whatsapp`, `telegram`, `email`, `native`).
 - `utmParams` (optional): An object with UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, etc.).
 
 ## Supported Platforms
 
 - Whatsapp
 - Telegram
+- Email
 - Native Web Share API (if supported by the browser)
 
 ## License

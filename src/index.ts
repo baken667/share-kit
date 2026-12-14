@@ -37,9 +37,8 @@ export const share = ({
 }: ShareOptions): void => {
   const finalUrl = appendUtmParams(url, utmParams);
   const encodedUrl = encodeURIComponent(finalUrl);
-  const encodedText = encodeURIComponent(
-    title && desc ? `${title} - ${desc}` : title || desc || ""
-  );
+  const text = title && desc ? `${title} - ${desc}` : title || desc || "";
+  const encodedText = encodeURIComponent(text);
 
   let link = "";
 
@@ -63,7 +62,7 @@ export const share = ({
       const body = encodeURIComponent(
         `${title ? `${title}\n\n` : ""}${
           desc ? `${desc}\n\n` : ""
-        }${encodedUrl}`
+        }${finalUrl}`
       );
 
       link = `mailto:?subject=${subject}&body=${body}`;
@@ -78,9 +77,7 @@ export const share = ({
         navigator
           .share({
             title: title,
-            text: `${title ? title : ""}${encodedUrl}${
-              desc ? ` - ${desc}` : ""
-            }`,
+            text,
             url: finalUrl,
           })
           .catch((err) => console.error("Sharing failed", err));
@@ -91,7 +88,7 @@ export const share = ({
       }
     default:
       console.warn(PlatformFormats.NOT_SUPPORTED_MESSAGE);
-      break;
+      return;
   }
 
   window.open(link, "_blank", "noopener");
